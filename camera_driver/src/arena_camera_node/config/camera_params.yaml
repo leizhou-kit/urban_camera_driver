@@ -1,0 +1,198 @@
+# Arena Camera Configuration File with HDR Support
+# This file contains parameters for multiple cameras including HDR models
+
+/**:
+  ros__parameters:
+    # Number of cameras to configure
+    num_cameras: 2
+    
+
+    camera_0:
+      serial: "253600225"
+      topic: "/camera_1/image_raw"
+      
+      # Camera Type for HDR with IMX490 sensor/camera_1/image_raw
+      camera_type: "Normal"
+      
+      # IP Address Configuration
+      force_ip: true
+      ip_address: "192.168.1.201"
+      subnet_mask: "255.255.0.0"
+      default_gateway: "192.168.1.1"
+      
+      # Image Size (2880x1860 for TRI054S)
+      width: 2880
+      height: 1860
+      
+      # Binning Configuration
+      binning_x: 1
+      binning_y: 1
+      
+      # ROI Configuration
+      use_roi: false
+      offset_x: 0
+      offset_y: 0
+      roi_width: 2880
+      roi_height: 1860
+      
+      # Image Parameters (not used when HDR is enabled)
+      pixelformat: "BayerRG8"  # Will be overridden by HDR mode
+      gain: 1.0  # Not used for HDR cameras
+      exposure_time: 30.0  # Not used for HDR cameras
+      set_exposure_time: false
+      
+      # ===== HDR Configuration =====
+      hdr_enable: false
+      
+      # HDR Output Mode:
+      # "HDR" = 24-bit linear (120dB+ dynamic range, requires tone mapping for display)
+      # "HDRToneMap8" = 8-bit tone mapped output
+      # "HDRToneMap10" = 10-bit tone mapped output
+      # "HDRToneMap12" = 12-bit tone mapped output
+      hdr_output_mode: "HDR"
+      
+      # HDR Channel Gains (4 channels for different exposure/gain combinations)
+      # Channel 0: Conversion Gain High, Exposure High (brightest)
+      # Channel 1: Conversion Gain Low, Exposure High
+      # Channel 2: Conversion Gain High, Exposure Low
+      # Channel 3: Conversion Gain Low, Exposure Low (darkest)
+      hdr_gain_ch0: 1.0
+      hdr_gain_ch1: 1.0
+      hdr_gain_ch2: 1.0
+      hdr_gain_ch3: 1.0
+      
+      # HDR Channel Exposure Times (microseconds)
+      # Channel 0 and 1 share exposure time (long exposure)
+      # Channel 2 and 3 share exposure time (short exposure)
+      hdr_exposure_ch0: 20000.0  # Long exposure (20ms)
+      hdr_exposure_ch2: 5000.0   # Short exposure (5ms)
+      
+      # AltaView not available on TRI054S (only on TDR054S)
+      use_altaview: false
+      altaview_knee_point_1: 1024
+      altaview_knee_point_2: 2048
+      altaview_gamma: 2.2
+      altaview_highlights: 0
+      altaview_shadows: 0
+      
+      # Bit depth offset for viewing 24-bit HDR data
+      # Format: XX.YY where XX is start bit, YY is precision
+      # 20.10 displays bits 20-11 (10-bit range from 24-bit data)
+      bit_depth_offset: 20.10
+      
+      # Frame Rate (FPS)
+      fps: 20.0  # Desired frame rate in Hz
+      
+      # Trigger Mode
+      trigger_mode: true
+      
+      # PTP
+      ptp_enable: false
+      action_device_key: 1
+      action_group_key: 1
+      action_group_mask: 1
+      
+      # Compression
+      compressed: false
+      #compression_format: "jpg"  # PNG better for HDR
+      #jpeg_quality: 40
+      
+      # QoS Settings
+      qos_history: "keep_last"
+      qos_history_depth: 5
+      qos_reliability: "reliable" #"best_effort"
+
+    camera_1:
+      serial: "253600227"
+      topic: "/camera_2/image_raw"
+      
+      # Camera Type for HDR with IMX490 sensor HDR_AltaView
+      camera_type: "Normal"
+      
+      # IP Address Configuration
+      force_ip: true
+      ip_address: "192.168.1.202"
+      subnet_mask: "255.255.0.0"
+      default_gateway: "192.168.1.1"
+      
+      # Image Size (2880x1860 for TRI054S)
+      width: 2880
+      height: 1860
+      
+      # Binning Configuration
+      binning_x: 1
+      binning_y: 1
+      
+      # ROI Configuration
+      use_roi: false
+      offset_x: 0
+      offset_y: 0
+      roi_width: 1000
+      roi_height: 1000
+      
+      # Image Parameters (not used when HDR is enabled)
+      pixelformat: "BayerRG8"  # rgb8  Will be overridden by HDR mode
+      gain: 1.0  # Not used for HDR cameras
+      exposure_time: 300.0  # Not used for HDR cameras
+      set_exposure_time: false
+      
+      # ===== HDR Configuration =====
+      hdr_enable: false
+      
+      # HDR Output Mode:
+      # "HDR" = 24-bit linear (120dB+ dynamic range, requires tone mapping for display)
+      # "HDRToneMap8" = 8-bit tone mapped output
+      # "HDRToneMap10" = 10-bit tone mapped output
+      # "HDRToneMap12" = 12-bit tone mapped output
+      hdr_output_mode: "HDR"
+      
+      # HDR Channel Gains (4 channels for different exposure/gain combinations)
+      # Channel 0: Conversion Gain High, Exposure High (brightest)
+      # Channel 1: Conversion Gain Low, Exposure High
+      # Channel 2: Conversion Gain High, Exposure Low
+      # Channel 3: Conversion Gain Low, Exposure Low (darkest)
+      hdr_gain_ch0: 1.0
+      hdr_gain_ch1: 1.0
+      hdr_gain_ch2: 1.0
+      hdr_gain_ch3: 1.0
+      
+      # HDR Channel Exposure Times (microseconds)
+      # Channel 0 and 1 share exposure time (long exposure)
+      # Channel 2 and 3 share exposure time (short exposure)
+      hdr_exposure_ch0: 20000.0  # Long exposure (20ms)
+      hdr_exposure_ch2: 5000.0   # Short exposure (5ms)
+      
+      # AltaView not available on TRI054S (only on TDR054S)
+      use_altaview: false
+      altaview_knee_point_1: 1024
+      altaview_knee_point_2: 2048
+      altaview_gamma: 2.2
+      altaview_highlights: 0
+      altaview_shadows: 0
+      
+      # Bit depth offset for viewing 24-bit HDR data
+      # Format: XX.YY where XX is start bit, YY is precision
+      # 20.10 displays bits 20-11 (10-bit range from 24-bit data)
+      bit_depth_offset: 20.10
+      
+      # Frame Rate (FPS)
+      fps: 20.0  # Desired frame rate in Hz
+      
+      # Trigger Mode
+      trigger_mode: true
+      
+      # PTP
+      ptp_enable: false
+      action_device_key: 1
+      action_group_key: 1
+      action_group_mask: 1
+      
+      # Compression
+      compressed: false
+      #compression_format: "jpg"  # PNG better for HDR
+      #jpeg_quality: 40
+      
+      # QoS Settings
+      qos_history: "keep_last"
+      qos_history_depth: 5
+      qos_reliability: "reliable" #"best_effort"
